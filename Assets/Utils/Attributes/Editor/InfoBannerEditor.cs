@@ -55,3 +55,6 @@ public class ItemGroupFromCategoryEditor : InterfaceInspectorBase<ISpawnableGrou
 
 [CustomEditor(typeof(ItemGroupWithTargets))]
 public class ItemGroupWithTargetsEditor : InterfaceInspectorBase<ISpawnableGroup> { }
+
+[CustomEditor(typeof(PuzzleImageGroupSO))]
+public class PuzzleImageGroupSOEditor : InterfaceInspectorBase<ISpawnableGroup> { }

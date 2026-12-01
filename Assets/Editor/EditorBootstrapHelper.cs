@@ -6,7 +6,7 @@ using UnityEditor.SceneManagement;
 [InitializeOnLoad]
 public static class EditorBootstrapHelper {
     const string LOADER_SCENE_PATH = "Assets/Scenes/Loader.unity";
-    static readonly string[] IGNORED_SCENES = { "UI Test", "PuzzleGameplay" };
+    static readonly string[] IGNORED_SCENES = { "UI Test" };
 
     static EditorBootstrapHelper() {
         EditorApplication.playModeStateChanged -= OnPlayModeChanged;

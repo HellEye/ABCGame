@@ -11,13 +11,12 @@ GameObject:
   - component: {fileID: 2905729424648277258}
   - component: {fileID: 6761039107218869986}
   - component: {fileID: 1414928096690302995}
-  - component: {fileID: 6226223324506803629}
   - component: {fileID: 2914334274141738977}
   - component: {fileID: 6559707495396496395}
-  - component: {fileID: 4864220933220537400}
   - component: {fileID: 4464154226927068352}
   - component: {fileID: 1527163768278287749}
   - component: {fileID: -4296902771220521294}
+  - component: {fileID: 5504632791362810248}
   m_Layer: 6
   m_Name: Draggable
   m_TagString: Untagged
@@ -91,22 +90,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Draggable
   collider: {fileID: 6761039107218869986}
   item: {fileID: 2914334274141738977}
---- !u!114 &6226223324506803629
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4024666350026777014}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2863ff8a7cd34004a52b795724f68ecd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DraggableAnimations
-  incorrectShakeDelay: 0.5
-  incorrectShakeFrequency: 5
-  incorrectTransitionDuration: 1
-  destroyDuration: 0.5
 --- !u!114 &2914334274141738977
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123,6 +106,7 @@ MonoBehaviour:
   renderer:
     underlyingValue: {fileID: -4296902771220521294}
   draggable: {fileID: 1414928096690302995}
+  children: []
 --- !u!114 &6559707495396496395
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,19 +122,6 @@ MonoBehaviour:
   pos: {x: -0.09592098, y: 0}
   screenSizeManager: {fileID: 0}
   zIndex: 0
---- !u!114 &4864220933220537400
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4024666350026777014}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f3465b430134e94b803d8489291b3d4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GrowOnSpawn
-  time: 0.5
 --- !u!114 &4464154226927068352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,6 +162,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ItemRenderer
   spriteRenderer: {fileID: 7760177900703104790}
+--- !u!114 &5504632791362810248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4024666350026777014}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76243be3044a7643e91281ce87dc5581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableAnimationController
+  draggable: {fileID: 1414928096690302995}
+  dropAnimations:
+  - playOn: 2
+    animation: {fileID: 11400000, guid: 29e4b45f139e891619f15e3c286235f6, type: 2}
+  - playOn: 2
+    animation: {fileID: 11400000, guid: c9c1b938293c910c690544de9e9aa754, type: 2}
+  manualAnimations: []
+  conditionalDropEvents:
+  - outcomes: 2
+    onMatch:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 5504632791362810248}
+          m_TargetAssemblyTypeName: DraggableAnimationController, Assembly-CSharp
+          m_MethodName: DestroySelf
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &5772465549582982533
 GameObject:
   m_ObjectHideFlags: 0

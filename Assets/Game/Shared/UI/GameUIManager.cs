@@ -8,13 +8,13 @@ using UnityEngine.UIElements;
 public class GameUIManager : MonoBehaviour {
     [SerializeField] UIDocument uiDocument;
     [SerializeField] Texture progressIcon;
+    [SerializeField] bool discreteProgress = true;
     Button audioButton;
     Popup endGamePopup;
     [Inject] GameLoader gameLoader;
     [Inject] IGameManager gameManager;
     [Inject] ISpawnableGroup group;
     Popup instructionPopup;
-
     [Inject] IRandomItemContainer itemContainer;
     [Inject] GameProgressData progressData;
     [Inject] TtsAudio textToSpeech;
@@ -30,6 +30,7 @@ public class GameUIManager : MonoBehaviour {
         root.Q<Button>("RestartButton").clicked += gameManager.RestartGame;
         root.Q<Button>("ExitButton").clicked += gameLoader.LoadMainMenu;
         var progress = root.Q<CustomProgress>("ProgressBar");
+        progress.Discrete = discreteProgress;
         progress.dataSource = progressData;
         progress.LeftIcon = progressIcon;
         SetupInstructionPopup(root);

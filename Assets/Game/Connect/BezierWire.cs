@@ -5,8 +5,10 @@ public class BezierWire : MonoBehaviour {
     public LineRenderer line;
     public int segmentCount = 20;
     public Transform lastPoint;
+
     [SerializeField] Draggable draggable;
-    [SerializeField] WireDragAnimations animations;
+
+    // [SerializeField] WireDragAnimations animations;
     [SerializeField] Transform wireEndVisuals;
     void Update() => UpdateLine();
 
@@ -14,7 +16,7 @@ public class BezierWire : MonoBehaviour {
         if (draggable == null) return;
         SetLineActive(false);
         draggable.OnPickedUp += () => SetLineActive(true);
-        animations.OnIncorrectMotionComplete += () => SetLineActive(false);
+        // animations.OnIncorrectMotionComplete += () => SetLineActive(false);
     }
 
     void SetLineActive(bool active) {

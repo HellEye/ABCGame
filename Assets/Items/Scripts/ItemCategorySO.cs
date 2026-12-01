@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -16,12 +17,14 @@ public class ItemCategorySO : ScriptableObject, ISpawnableGroup {
 
     public bool IsPlaceholder => items.Count(item => !item.IsPlaceholder) <= 3;
 
+    public Type type => typeof(ItemCategorySO);
     public Difficulty Difficulty => difficulty;
     public string Title => groupName;
     public string TargetText => targetText;
 
     public (IEnumerable<IElement> targets, IEnumerable<IElement> allItems) PickItems(IDifficulty difficulty,
         MainMenuSettingsData data, ExcludeItemsSO excludedItems) {
+        if (difficulty.Variant == Variant.Puzzles) return (Enumerable.Empty<IElement>(), Enumerable.Empty<IElement>());
         var excludedList = excludedItems.ExcludeFrom(items, data).ToList();
         var pickedItems = excludedList.Where(item => Debug.isDebugBuild || !item.IsPlaceholder)
             .PickRandom(difficulty.ItemTypes);

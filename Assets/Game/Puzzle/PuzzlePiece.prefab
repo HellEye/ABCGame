@@ -12,9 +12,10 @@ GameObject:
   - component: {fileID: 4001359275348500433}
   - component: {fileID: 7910428283290691476}
   - component: {fileID: 5533683260097080260}
-  - component: {fileID: 8027969766047648649}
   - component: {fileID: 5530324436070299678}
   - component: {fileID: -8941938342410592303}
+  - component: {fileID: 2208811405880988856}
+  - component: {fileID: 7278151953071379671}
   m_Layer: 6
   m_Name: PuzzlePiece
   m_TagString: Untagged
@@ -109,42 +110,7 @@ MonoBehaviour:
   meshRenderer: {fileID: 4001359275348500433}
   meshFilter: {fileID: 7910428283290691476}
   boxCollider: {fileID: -8941938342410592303}
---- !u!58 &8027969766047648649
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 716372013805400949}
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 0.7
+  draggable: {fileID: 5530324436070299678}
 --- !u!114 &5530324436070299678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -205,3 +171,34 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &2208811405880988856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716372013805400949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20620ae30fdd0164c9bb5bdc717d3ada, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Reflex::Reflex.Components.GameObjectSelfInjector
+  _injectionStrategy: 2
+--- !u!114 &7278151953071379671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 716372013805400949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76243be3044a7643e91281ce87dc5581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableAnimationController
+  draggable: {fileID: 5530324436070299678}
+  dropAnimations:
+  - playOn: 6
+    animation: {fileID: 11400000, guid: 29e4b45f139e891619f15e3c286235f6, type: 2}
+  manualAnimations: []
+  conditionalDropEvents: []

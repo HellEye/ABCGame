@@ -1,10 +1,13 @@
 using System;
 using UnityEngine;
 
+[Flags]
 public enum DropType {
-    Empty,
-    Correct,
-    Incorrect
+    None = 0,
+    Empty = 1 << 0,
+    Correct = 1 << 1,
+    Incorrect = 1 << 2,
+    All = Empty | Correct | Incorrect
 }
 
 public struct DropInfo {
@@ -12,6 +15,7 @@ public struct DropInfo {
     public Vector3 targetPos;
     public Vector3 startPos;
     public Item item;
+    public Draggable draggable;
 
     public override string ToString() =>
         $"DropInfo(dropType={dropType}, targetPos={targetPos}, startPos={startPos}, item={item})";
@@ -40,7 +44,8 @@ public class Draggable : MonoBehaviour {
             dropType = dropType,
             targetPos = targetPos ?? transform.position,
             startPos = startPos,
-            item = item
+            item = item,
+            draggable = this
         };
 
     public void Drop() => OnDropped?.Invoke(CreateDropInfo(DropType.Empty));
@@ -48,5 +53,6 @@ public class Draggable : MonoBehaviour {
     public void DropCorrect(Vector3? targetPos = null) =>
         OnDropped?.Invoke(CreateDropInfo(DropType.Correct, targetPos));
 
-    public void DropIncorrect() => OnDropped?.Invoke(CreateDropInfo(DropType.Incorrect));
+    public void DropIncorrect(Vector3? targetPos = null) =>
+        OnDropped?.Invoke(CreateDropInfo(DropType.Incorrect, targetPos));
 }

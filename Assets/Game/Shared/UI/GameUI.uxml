@@ -11,7 +11,7 @@
         <ui:Button name="OpenInstructionsButton" text="Zadanie"
                    icon-image="project://database/Assets/MainMenu/Sprites/UI/Task.png?fileID=2800000&amp;guid=6cf47722b732e47449f6fd9a8120fe85&amp;type=3#Task"
                    class="button   light no-border task-button"/>
-        <CustomProgress name="ProgressBar" discrete="true" data-source-type="GameProgressData, Assembly-CSharp"
+        <CustomProgress name="ProgressBar" data-source-type="GameProgressData, Assembly-CSharp"
                         class="progress-bar">
             <Bindings>
                 <ui:DataBinding property="DiscreteSteps" data-source-path="TotalProgress" binding-mode="ToTarget"/>
