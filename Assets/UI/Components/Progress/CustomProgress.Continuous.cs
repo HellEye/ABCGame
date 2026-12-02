@@ -6,19 +6,16 @@ public partial class CustomProgress {
     Label label;
 
     void InitializeContinuous() {
-        var container = new VisualElement();
-        container.AddToClassList("progress-continuous");
-
-        fill = new VisualElement();
+        fill = new();
+        AddToClassList("progress-continuous");
         fill.AddToClassList("progress-fill");
-        container.Add(fill);
+        Add(fill);
 
-        label = new Label();
+        label = new();
         label.AddToClassList("progress-label");
         label.pickingMode = PickingMode.Ignore;
-        container.Add(label);
+        Add(label);
 
-        Add(container);
         UpdateContinuous();
     }
 

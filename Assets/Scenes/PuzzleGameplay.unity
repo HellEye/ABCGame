@@ -564,12 +564,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 54542bf7a44749c89ccd183bb7a43951, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleManager
-  size: {x: 12, y: 8}
   piecePrefab: {fileID: 5533683260097080260, guid: 8511e1fd901175df4804c3e7cfdd0baf, type: 3}
   pieceMaterial: {fileID: 2100000, guid: 434e4e1263f54f83481c46cdc6def7b7, type: 2}
   borderRenderer: {fileID: 256846305}
   dropZonePrefab: {fileID: 3337267342043339973, guid: 67227c46196489e3f8d6007f1e1fc375, type: 3}
   borderOffset: 0.38
+  bounds:
+    min: {x: 0, y: 0}
+    max: {x: 1, y: 1}
+  borderClearance: 0.51
+  spawnProtectionRadius: 0.6
+  maxSpawnAttempts: 100
 --- !u!114 &2049347386
 MonoBehaviour:
   m_ObjectHideFlags: 0

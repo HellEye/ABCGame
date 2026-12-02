@@ -5,34 +5,40 @@ using Random = UnityEngine.Random;
 
 // Generates a grid of square pieces. Knobs/sockets are not geometry: each piece is a quad
 // large enough to contain its knobs, and the shader draws the shape from the edge data.
+[Serializable]
 public class SDFPuzzleGenerator : IPuzzleGenerator {
-    public float BaseSpan { get; set; } = 0.30f; // Knob width as a fraction of the side it sits on.
-    public float SpanJitter { get; set; } = 0.05f; // +/- absolute variation of width.
-    public float CenterJitter { get; set; } = 0.08f; // +/- absolute shift of knob centre.
+    [Tooltip("Knob width as a fraction of the cell's smaller side.")]
+    public float BaseSpan = 0.30f;
+    [Tooltip(" +/- absolute variation of width.")]
+    public float SpanJitter = 0.05f;
+    [Tooltip(" +/- absolute shift of knob centre.")]
+    public float CenterJitter = 0.08f;
 
-    public float MinOffsetRatio { get; set; } =
-        0.7f; // Circle centre distance from the square's edge, as a fraction of the radius.
-
-    public float MaxOffsetRatio { get; set; } = 0.9f;
+    [Tooltip("Circle centre distance from the square's edge, as a fraction of the radius.")]
+    public float MinOffsetRatio = 0.7f;
+    [Tooltip("Circle centre distance from the square's edge, as a fraction of the radius.")]
+    public float MaxOffsetRatio = 0.9f;
 
     public List<PuzzlePieceData> Generate(int columns, int rows, Vector2 imageSize) {
         if (columns <= 0 || rows <= 0)
             throw new ArgumentOutOfRangeException(nameof(columns), "Columns and rows must be > 0.");
 
         var cellSize = new Vector2(imageSize.x / columns, imageSize.y / rows);
+        // All knobs use the smaller dimension so they look the same on non-square cells.
+        var knobSide = Mathf.Min(cellSize.x, cellSize.y);
 
         // Seams between neighbouring cells. Each seam is generated once and used by both pieces.
-        // verticalSeams[y, x] sits between cell (x, y) and (x + 1, y), its knob runs along the cell height.
-        // horizontalSeams[y, x] sits between cell (x, y) and (x, y + 1), its knob runs along the cell width.
+        // verticalSeams[y, x] sits between cell (x, y) and (x + 1, y).
+        // horizontalSeams[y, x] sits between cell (x, y) and (x, y + 1).
         var verticalSeams = new SeamShape[rows, Mathf.Max(columns - 1, 0)];
         for (var y = 0; y < rows; y++)
         for (var x = 0; x < columns - 1; x++)
-            verticalSeams[y, x] = CreateSeam(cellSize.y);
+            verticalSeams[y, x] = CreateSeam(knobSide);
 
         var horizontalSeams = new SeamShape[Mathf.Max(rows - 1, 0), columns];
         for (var y = 0; y < rows - 1; y++)
         for (var x = 0; x < columns; x++)
-            horizontalSeams[y, x] = CreateSeam(cellSize.x);
+            horizontalSeams[y, x] = CreateSeam(knobSide);
 
         // The quad must fit the deepest knob, so every piece gets the same margin.
         var margin = 0f;
@@ -82,7 +88,7 @@ public class SDFPuzzleGenerator : IPuzzleGenerator {
     }
 
     SeamShape CreateSeam(float sideLength) {
-        // The knob's width is a fraction of the side it sits on. The circle centre sits
+        // The knob's width is a fraction of the cell's smaller side. The circle centre sits
         // offset (0.7-0.9 radii) outside the square's edge, so the knob is more than a semicircle
         // and has a neck. The tip is at Radius + offset from the edge.
         var radius = Mathf.Clamp(BaseSpan + Random.Range(-SpanJitter, SpanJitter), 0.2f, 0.5f) * sideLength * 0.5f;

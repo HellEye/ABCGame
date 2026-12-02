@@ -11,8 +11,7 @@
         <ui:Button name="OpenInstructionsButton" text="Zadanie"
                    icon-image="project://database/Assets/MainMenu/Sprites/UI/Task.png?fileID=2800000&amp;guid=6cf47722b732e47449f6fd9a8120fe85&amp;type=3#Task"
                    class="button   light no-border task-button"/>
-        <CustomProgress name="ProgressBar" data-source-type="GameProgressData, Assembly-CSharp"
-                        class="progress-bar">
+        <CustomProgress name="ProgressBar" data-source-type="GameProgressData, Assembly-CSharp" class="progress-bar">
             <Bindings>
                 <ui:DataBinding property="DiscreteSteps" data-source-path="TotalProgress" binding-mode="ToTarget"/>
                 <ui:DataBinding property="Max" data-source-path="TotalProgress" binding-mode="ToTarget"/>
@@ -47,26 +46,24 @@
                 <ui:Image name="EndGameMedalBackground"
                           source="project://database/Assets/Game/Shared/UI/Sprites/Background.png?fileID=2800000&amp;guid=6789afbb746a14c16b44b04ee52d04c2&amp;type=3#Background"
                           class="end-game-medal-background"/>
-
                 <ui:Image name="Star51"
-                          class="end-game-star"
-                          source="project://database/Assets/Game/Shared/UI/Sprites/Star1.png?fileID=2800000&amp;guid=9da5152a7ef0ea9068f2991915deff13&amp;type=3#Star1"/>
+                          source="project://database/Assets/Game/Shared/UI/Sprites/Star1.png?fileID=2800000&amp;guid=9da5152a7ef0ea9068f2991915deff13&amp;type=3#Star1"
+                          class="end-game-star"/>
                 <ui:Image name="Star52"
-                          class="end-game-star"
-                          source="project://database/Assets/Game/Shared/UI/Sprites/Star1.png?fileID=2800000&amp;guid=9da5152a7ef0ea9068f2991915deff13&amp;type=3#Star1"/>
+                          source="project://database/Assets/Game/Shared/UI/Sprites/Star1.png?fileID=2800000&amp;guid=9da5152a7ef0ea9068f2991915deff13&amp;type=3#Star1"
+                          class="end-game-star"/>
                 <ui:Image name="Star53"
-                          class="end-game-star"
-
-                          source="project://database/Assets/Game/Shared/UI/Sprites/Star1.png?fileID=2800000&amp;guid=9da5152a7ef0ea9068f2991915deff13&amp;type=3#Star1"/>
+                          source="project://database/Assets/Game/Shared/UI/Sprites/Star1.png?fileID=2800000&amp;guid=9da5152a7ef0ea9068f2991915deff13&amp;type=3#Star1"
+                          class="end-game-star"/>
                 <ui:Image name="Star41"
-                          class="end-game-star"
-                          source="project://database/Assets/Game/Shared/UI/Sprites/Star2.png?fileID=2800000&amp;guid=b0d0f05232d1e8745a1ac77a4ecfdc24&amp;type=3#Star2"/>
+                          source="project://database/Assets/Game/Shared/UI/Sprites/Star2.png?fileID=2800000&amp;guid=b0d0f05232d1e8745a1ac77a4ecfdc24&amp;type=3#Star2"
+                          class="end-game-star"/>
                 <ui:Image name="Star42"
-                          class="end-game-star"
-                          source="project://database/Assets/Game/Shared/UI/Sprites/Star2.png?fileID=2800000&amp;guid=b0d0f05232d1e8745a1ac77a4ecfdc24&amp;type=3#Star2"/>
+                          source="project://database/Assets/Game/Shared/UI/Sprites/Star2.png?fileID=2800000&amp;guid=b0d0f05232d1e8745a1ac77a4ecfdc24&amp;type=3#Star2"
+                          class="end-game-star"/>
                 <ui:Image name="Star43"
-                          class="end-game-star"
-                          source="project://database/Assets/Game/Shared/UI/Sprites/Star2.png?fileID=2800000&amp;guid=b0d0f05232d1e8745a1ac77a4ecfdc24&amp;type=3#Star2"/>
+                          source="project://database/Assets/Game/Shared/UI/Sprites/Star2.png?fileID=2800000&amp;guid=b0d0f05232d1e8745a1ac77a4ecfdc24&amp;type=3#Star2"
+                          class="end-game-star"/>
                 <ui:Image name="EndGameMedal"
                           source="project://database/Assets/Game/Shared/UI/Sprites/Medal.png?fileID=2800000&amp;guid=38f6a23f8bbaaee5f90fc63a6dbea6be&amp;type=3#Medal"
                           class="end-game-medal"/>

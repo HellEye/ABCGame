@@ -50,6 +50,7 @@ MonoBehaviour:
   correctEffect: {fileID: 0}
   placer: {fileID: 5973310129881193870}
   targetPosition: {fileID: 0}
+  collider: {fileID: 7234172442745401023}
 --- !u!114 &5973310129881193870
 MonoBehaviour:
   m_ObjectHideFlags: 0

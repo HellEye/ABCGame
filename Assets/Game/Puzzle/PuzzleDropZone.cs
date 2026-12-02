@@ -2,11 +2,12 @@ using UnityEngine;
 
 public class PuzzleDropZone : DropZone {
     Vector2Int position;
-
-    public void Initialize(Vector2Int position, Vector2 pos) {
-        this.position = position;
+    [SerializeField] BoxCollider2D collider;
+    public void Initialize(Vector2Int gridPosition, Vector2 pos, Vector2 size) {
+        position = gridPosition;
         if (placer != null)
             placer.NormalizedPosition = pos;
+        collider.size = size;
     }
 
     public override void Drop(Draggable draggable) {

@@ -9,6 +9,7 @@ public class PuzzleDifficulty : ScriptableObject, IDifficulty {
     public Difficulty difficulty = Difficulty.Easy;
 
     [Header("Game settings")]
+    [Tooltip("The amount of pieces in the puzzle")]
     public Vector2Int dimensions = new(2, 2);
 
     public Type type => typeof(PuzzleDifficulty);

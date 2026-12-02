@@ -44,6 +44,12 @@ public class ScreenSizeManager : MonoBehaviour
         cam.ViewportToWorldPoint(new Vector3(normalizedPos.x, normalizedPos.y, z)) - cam.transform.position;
 
 
+    public Rect FromNormalizedToWorldRect(MinMaxRect normalizedRect) {
+        var min = cam.ViewportToWorldPoint(normalizedRect.min);
+        var max = cam.ViewportToWorldPoint(normalizedRect.max);
+        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+    }
+
     public Vector2 FromWorldToNormalizedPos(Vector3 worldPos) => cam.WorldToViewportPoint(worldPos);
 
     public float FromWorldToNormalizedDistance(float worldDistance)
