@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using Reflex.Attributes;
 using UnityEngine;
 
@@ -8,7 +9,7 @@ public class PuzzleManager : MonoBehaviour, IGameManager, IScreenSpaceBounds {
     [SerializeField] SpriteRenderer borderRenderer;
     [SerializeField] float borderOffset = 0.38f;
     [SerializeField] PuzzleSpawner spawner = new();
-
+    [SerializeField] PuzzleEndAnimator endAnimator;
     readonly IPuzzleGenerator generator = new SDFPuzzleGenerator();
     [Inject] PuzzleDifficulty difficulty;
     [Inject] GameLoader gameLoader;
@@ -31,7 +32,8 @@ public class PuzzleManager : MonoBehaviour, IGameManager, IScreenSpaceBounds {
         progressData.TotalProgress = puzzles.Count;
 
         pieces = spawner.Spawn(puzzles, image.size, pieceMaterial, borderRenderer, transform);
-        foreach (var (piece, _) in pieces) piece.draggable.OnDropped += dropInfo => OnPuzzleDrop(piece, dropInfo);
+        foreach (var (piece, _) in pieces)
+            piece.draggable.OnDropped += dropInfo => OnPuzzleDrop(piece, dropInfo).Forget();
     }
 
     void OnDrawGizmosSelected() {
@@ -50,7 +52,7 @@ public class PuzzleManager : MonoBehaviour, IGameManager, IScreenSpaceBounds {
 
     public MinMaxRect Bounds => spawner.Bounds;
 
-    void OnPuzzleDrop(PuzzlePiece puzzlePiece, DropInfo dropInfo) {
+    async UniTask OnPuzzleDrop(PuzzlePiece puzzlePiece, DropInfo dropInfo) {
         if (dropInfo.dropType is DropType.Correct) {
             dropInfo.draggable.collider.enabled = false;
             puzzlePiece.transform.position = puzzlePiece.transform.position.Add(z: 0.1f);
@@ -59,6 +61,10 @@ public class PuzzleManager : MonoBehaviour, IGameManager, IScreenSpaceBounds {
 
         Debug.Log($"Progress: {progressData.Progress}/{progressData.TotalProgress}");
 
-        if (progressData.Progress >= pieces.Count) OnGameComplete?.Invoke();
+        if (progressData.Progress >= pieces.Count) {
+            await endAnimator.Play(pieces);
+            await UniTask.Delay(TimeSpan.FromSeconds(0.2f));
+            OnGameComplete?.Invoke();
+        }
     }
 }
