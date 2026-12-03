@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleDifficulty
   difficultyName: "\u0141atwy"
   difficulty: 0
-  dimensions: {x: 2, y: 3}
+  dimensions: {x: 3, y: 2}
