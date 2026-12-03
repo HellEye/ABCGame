@@ -8,7 +8,7 @@ using UnityEngine.VFX;
 public class DropZone : MonoBehaviour, ISelectEvents {
     public VisualEffect correctEffect;
 
-    [SerializeField] ScreenPositionPlacer placer;
+    [SerializeField] protected ScreenPositionPlacer placer;
 
     [Tooltip(
         "Optional transform to move the draggable to when dropped correctly. If null, the draggable will be dropped at the center of this drop zone.")]
@@ -18,6 +18,8 @@ public class DropZone : MonoBehaviour, ISelectEvents {
     AsyncOperationHandle<Sprite> handle;
 
     public List<IElement> targets;
+
+    Vector3 TargetPosition => targetPosition == null ? transform.position : targetPosition.position;
     public event Action OnSelected;
     public event Action OnDeselected;
 
@@ -28,7 +30,7 @@ public class DropZone : MonoBehaviour, ISelectEvents {
             placer.NormalizedPosition = pos;
     }
 
-    public void Drop(Draggable draggable) {
+    public virtual void Drop(Draggable draggable) {
         if (targets.Contains(draggable.item.data))
             Correct(draggable);
         else
@@ -42,11 +44,11 @@ public class DropZone : MonoBehaviour, ISelectEvents {
             OnDeselected?.Invoke();
     }
 
-    void Correct(Draggable draggable) {
+    protected void Correct(Draggable draggable) {
         if (correctEffect != null)
             correctEffect.Play();
-        draggable.DropCorrect(targetPosition == null ? transform.position : targetPosition.position);
+        draggable.DropCorrect(TargetPosition);
     }
 
-    void Incorrect(Draggable draggable) => draggable.DropIncorrect();
+    protected void Incorrect(Draggable draggable) => draggable.DropIncorrect(TargetPosition);
 }

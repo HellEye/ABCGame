@@ -9,7 +9,8 @@ public struct DifficultyMapping {
     // can add different data here later if necessary
     public InterfaceReference<IDifficulty> difficultyData;
 
-    public bool IsValid(ItemRegistry itemRegistry) => itemRegistry.GetGroupsFor(difficultyData.Value).Any();
+    public bool IsValid(ItemRegistry itemRegistry) =>
+        difficultyData.Value.Variant == Variant.Puzzles || itemRegistry.GetGroupsFor(difficultyData.Value).Any();
 }
 
 [Serializable]
@@ -46,7 +47,8 @@ public interface IDifficulty {
 
 public enum Variant {
     Items,
-    Letters
+    Letters,
+    Puzzles
 }
 
 public class DifficultyHolder {

@@ -33,6 +33,34 @@
     --unity-image: url("project://database/Assets/MainMenu/Sprites/UI/Tick_True.png?fileID=2800000&amp;guid=c76eab2c0bd8d3ec588f4c569201f58d&amp;type=3#Tick_True");
 }
 
+.progress-continuous {
+    flex-grow: 1;
+    height: 100%;
+    width: 200px;
+    min-width: 20%;
+    max-width: 30%;
+    background-color: #999999;
+}
+
+.progress-continuous .progress-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    background-color: white;
+}
+
+.progress-continuous .progress-label {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    -unity-text-align: middle-center;
+    font-size: 32px;
+    color: var(--color-label-accent);
+}
+
 .progress-wrapper .progress-icon {
     height: 100%;
     max-height: 100%;
@@ -41,4 +69,5 @@
     aspect-ratio: 1;
 
 }
+
 

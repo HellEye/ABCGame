@@ -7,11 +7,13 @@ using UnityEngine;
 public class ItemRegistry : ScriptableObject {
     public List<InterfaceReference<ISpawnableGroup>> items;
     public List<InterfaceReference<ISpawnableGroup>> letters;
+    public List<InterfaceReference<ISpawnableGroup>> puzzles;
 
     public IEnumerable<ISpawnableGroup> GetGroupsFor(IDifficulty difficulty) {
         var list = difficulty.Variant switch {
             Variant.Items => items,
             Variant.Letters => letters,
+            Variant.Puzzles => puzzles,
             var _ => throw new NotImplementedException()
         };
         return list

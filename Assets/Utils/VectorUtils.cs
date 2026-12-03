@@ -14,6 +14,12 @@ public static class VectorUtils {
         return new(world.x, world.y);
     }
 
+    public static Vector3 With(this Vector3 vector, float? x = null, float? y = null, float? z = null) =>
+        new(x ?? vector.x, y ?? vector.y, z ?? vector.z);
+
+    public static Vector3 Add(this Vector3 vector, float? x = null, float? y = null, float? z = null) =>
+        new(vector.x + (x ?? 0), vector.y + (y ?? 0), vector.z + (z ?? 0));
+
     public static Color With(this Color color, float? r = null, float? g = null, float? b = null, float? a = null) =>
         new(r ?? color.r, g ?? color.g, b ?? color.b, a ?? color.a);
 }

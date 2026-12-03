@@ -28,3 +28,6 @@ MonoBehaviour:
   - underlyingValue: {fileID: 11400000, guid: 220b472ec68690d89afafb53a17edcbb, type: 2}
   - underlyingValue: {fileID: 11400000, guid: fdb117e9ddcc25e6cb4995e837cdbc28, type: 2}
   - underlyingValue: {fileID: 11400000, guid: 1a33b81ddb7741881b54efc34b0da96a, type: 2}
+  puzzles:
+  - underlyingValue: {fileID: 11400000, guid: 849a58800456182c09dcd44e9d956520, type: 2}
+  - underlyingValue: {fileID: 11400000, guid: 5bc435953c64dc56d9fb519fa8b482c4, type: 2}
