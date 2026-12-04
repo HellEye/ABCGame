@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 153866602}
   - component: {fileID: 153866603}
   - component: {fileID: 153866604}
+  - component: {fileID: 153866605}
   m_Layer: 0
   m_Name: UI
   m_TagString: Untagged
@@ -235,6 +236,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4861c8b836fb93725a63b77712ba851f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DifficultyPopupController
+--- !u!114 &153866605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 153866595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8342b6ec6bc74056b59a1a558381a455, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SettingsAudio
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

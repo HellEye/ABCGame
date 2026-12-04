@@ -368,6 +368,7 @@ GameObject:
   - component: {fileID: 1997416156}
   - component: {fileID: 1997416159}
   - component: {fileID: 1997416158}
+  - component: {fileID: 1997416160}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -433,6 +434,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52a4946687b3ba957862fd311c645f70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConnectGameManager
+--- !u!114 &1997416160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1997416155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca51a678cc454f8eab049ae55c6f7dd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VictoryAudio
 --- !u!114 &1997635156 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2870347646849755216, guid: 85c8db0dc07d9c4db9a679b8f9878ed3, type: 3}

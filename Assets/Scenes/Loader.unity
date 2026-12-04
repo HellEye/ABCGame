@@ -232,11 +232,18 @@ MonoBehaviour:
   ui:
     buttonClick:
       Guid:
-        Data1: 857366339
-        Data2: 1112042919
-        Data3: 133026735
-        Data4: -435356230
-      Path: event:/sfx_onclick
+        Data1: 630561826
+        Data2: 1253845702
+        Data3: 90822043
+        Data4: -495979585
+      Path: event:/sfx_ui
+    volumeFeedback:
+      Guid:
+        Data1: 990330969
+        Data2: 1210156221
+        Data3: -2143070040
+        Data4: 1309503064
+      Path: event:/sfx_ui_feedback
   game:
     dropCorrect:
       Guid:
@@ -252,6 +259,35 @@ MonoBehaviour:
         Data3: -1020561504
         Data4: -308919295
       Path: event:/sfx_wrong
+    connectSuccess:
+      Guid:
+        Data1: 857366339
+        Data2: 1112042919
+        Data3: 133026735
+        Data4: -435356230
+      Path: event:/sfx_onclick
+  music:
+    menuMusic:
+      Guid:
+        Data1: 1983437184
+        Data2: 1338227281
+        Data3: 1898514598
+        Data4: -305487438
+      Path: event:/bgm_1
+    gameMusic:
+      Guid:
+        Data1: 250721030
+        Data2: 1334304695
+        Data3: 1302915505
+        Data4: -1637594980
+      Path: event:/bgm_2
+    victoryMusic:
+      Guid:
+        Data1: 2103194667
+        Data2: 1155614404
+        Data3: -1467111512
+        Data4: -1408102535
+      Path: event:/music_win
 --- !u!4 &416466237
 Transform:
   m_ObjectHideFlags: 0

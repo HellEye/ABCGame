@@ -19,6 +19,7 @@ using Debug = UnityEngine.Debug;
 public class GameLoader : MonoBehaviour {
     [SerializeField] SceneReference mainMenuScene;
     [SerializeField] SceneReference dragAndDropScene;
+    [Inject] AudioManager audioManager;
     [Inject] BackgroundStore backgroundStore;
     Container container;
 
@@ -29,7 +30,6 @@ public class GameLoader : MonoBehaviour {
     bool ready;
     [Inject] TtsState ttsState;
     [Inject] IEnumerable<ITextToSpeechWarmup> ttsWarmups;
-
     [Inject] LoaderUIController uiController;
     bool isCurrentSceneValid => currentScene != null && currentScene.State != SceneReferenceState.Unsafe;
 
@@ -40,7 +40,7 @@ public class GameLoader : MonoBehaviour {
         // starting from loader scene, go to main menu
         var activeScene = SceneManager.GetActiveScene();
         if (!ready && activeScene.name == gameObject.scene.name) {
-            LoadScene(mainMenuScene, CreateLifecycle()).Forget();
+            LoadMainMenu();
             ready = true;
         }
     }
@@ -70,7 +70,10 @@ public class GameLoader : MonoBehaviour {
 
     public void ReloadCurrentGameplayScene() => LoadGameplaySceneFromHolder().Forget();
 
-    public void LoadMainMenu() => LoadScene(mainMenuScene, CreateLifecycle()).Forget();
+    public void LoadMainMenu() {
+        audioManager.PlayMusic(audioManager.Events.music.menuMusic);
+        LoadScene(mainMenuScene, CreateLifecycle()).Forget();
+    }
 
     public async UniTask LoadGameplaySceneFromHolder() {
         var scene = difficultyHolder.selectedScene;
@@ -80,7 +83,14 @@ public class GameLoader : MonoBehaviour {
         lifecycle.OnContainerBuilt += SetupDifficulty;
         lifecycle.OnSceneLoaded += LoadSprites;
 
-        await LoadScene(scene, lifecycle, async _ => await EnsureLoad());
+        await LoadScene(
+            scene,
+            lifecycle,
+            async _ => {
+                await EnsureLoad();
+                audioManager.PlayMusic(audioManager.Events.music.gameMusic);
+            }
+            );
 
         lifecycle.OnContainerBuilt -= SetupDifficulty;
         lifecycle.OnSceneLoaded -= LoadSprites;

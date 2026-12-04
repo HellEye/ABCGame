@@ -102,6 +102,8 @@ public class MainMenuSettingsData : IDataSourceViewHashProvider, INotifyBindable
         }
     }
 
+    public float SoundVolumeNormalizedSq => SoundVolume * SoundVolume / 10000f;
+
     [CreateProperty]
     public int MusicVolume {
         get => _musicVolume;
@@ -110,6 +112,8 @@ public class MainMenuSettingsData : IDataSourceViewHashProvider, INotifyBindable
             NotifyPropertyChanged();
         }
     }
+
+    public float MusicVolumeNormalizedSq => MusicVolume * MusicVolume / 10000f;
 
     [CreateProperty]
     public bool VoEnabled {
@@ -173,6 +177,8 @@ public class MainMenuSettingsData : IDataSourceViewHashProvider, INotifyBindable
             NotifyPropertyChanged();
         }
     }
+
+    public float VoVolumeNormalizedSq => VoVolume * VoVolume / 10000f;
 
     #endregion
 }

@@ -49,10 +49,12 @@ public class LoaderInstaller : MonoBehaviour, IInstaller {
             c => new SherpaTextToSpeech(c.Resolve<Notifications>()),
             new[] { typeof(ITextToSpeech), typeof(ITextToSpeechWarmup) },
             Lifetime.Singleton,
-            Resolution.Lazy);
+            Resolution.Lazy
+            );
         builder.RegisterValue(ttsAudio);
         builder.RegisterType<AudioManager>();
         builder.RegisterType<DropAudio>();
         builder.RegisterType<UiAudio>();
+        builder.RegisterType<VolumeManager>();
     }
 }

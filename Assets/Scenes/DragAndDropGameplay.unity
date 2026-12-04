@@ -323,6 +323,7 @@ GameObject:
   - component: {fileID: 683851788}
   - component: {fileID: 683851786}
   - component: {fileID: 683851789}
+  - component: {fileID: 683851790}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -371,6 +372,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropZoneGameManager
   dropZonePrefab: {fileID: 6363331035705915278, guid: ed289f47892866fe99ddcd883038865d, type: 3}
+--- !u!114 &683851790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683851785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca51a678cc454f8eab049ae55c6f7dd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VictoryAudio
 --- !u!1 &717277209
 GameObject:
   m_ObjectHideFlags: 0
