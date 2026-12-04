@@ -1,7 +1,7 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd"
          editor-extension-mode="False">
     <ui:TabView name="settings-tabs" class="settings-tabs">
-        <ui:Tab label="Tab" name="TabA" class="settings-page sound-tab">
+        <ui:Tab label="Tab" name="TabA" class="settings-page sound-tab click-sound">
             <ui:VisualElement name="SoundPage" class="settings-page" style="flex-grow: 1;">
                 <ui:ScrollView class="settings-scroll" style="flex-grow: 1; flex-shrink: 1;">
                     <PillSlider name="sfx-slider" label="Dźwięki" title="SFX Volume" low-value="0" high-value="100"
@@ -25,7 +25,7 @@
                 </ui:ScrollView>
             </ui:VisualElement>
         </ui:Tab>
-        <ui:Tab label="Tab" name="TabB" class="settings-page settings-tab">
+        <ui:Tab label="Tab" name="TabB" class="settings-page settings-tab click-sound">
             <ui:VisualElement name="GeneralPage" class="settings-page" style="flex-grow: 1;">
                 <PillSlider name="sprite-scale-slider" label="Rozmiar obrazków" title="Sprite Scale" low-value="0"
                             high-value="100" steps="10">
@@ -36,15 +36,15 @@
                 <ui:VisualElement name="SettingsScalePreview" style="height: 300px;"/>
             </ui:VisualElement>
         </ui:Tab>
-        <ui:Tab label="Tab" name="TabC" class="settings-page profile-tab">
+        <ui:Tab label="Tab" name="TabC" class="settings-page profile-tab click-sound">
             <ui:VisualElement name="AccessibilityPage" class="settings-page" style="flex-grow: 1;"/>
             <ui:Label text="Dostępność, jeszcze nic tu nie ma"/>
         </ui:Tab>
     </ui:TabView>
-    <ui:Button text="" name="settings-close" class="settings-close close-btn"
+    <ui:Button text="" name="settings-close" class="settings-close close-btn click-sound"
                style="background-image: url(&quot;project://database/Assets/MainMenu/UITest/Cancel.png?fileID=2800000&amp;guid=bc74311713d4f2c48bd2a6c8d986abd4&amp;type=3#Cancel&quot;);"/>
     <ui:VisualElement name="settings-bottom-buttons" style="flex-grow: 1;">
-        <ui:Button text="Resetuj" name="settings-reset" class="button accent settings-bottom-button"
+        <ui:Button text="Resetuj" name="settings-reset" class="button accent settings-bottom-button click-sound"
         />
     </ui:VisualElement>
 </ui:UXML>

@@ -12,6 +12,7 @@ public class SettingsController : MonoBehaviour {
     UIDocument document;
 
     [Inject] MainMenuSettingsData settingsData;
+    [Inject] UiAudio uiAudio;
 
     void Awake() {
         document = GetComponent<UIDocument>();
@@ -42,7 +43,9 @@ public class SettingsController : MonoBehaviour {
                 spriteScalingReference.SetActive(false);
             else
                 spriteScalingReference.SetActive(false);
+            uiAudio.PlayClickSound();
         };
+
 
         settingsPopup.Q<Button>("settings-reset").clicked += () => {
             settingsData.Reset();

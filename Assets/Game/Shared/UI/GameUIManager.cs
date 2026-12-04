@@ -19,6 +19,7 @@ public class GameUIManager : MonoBehaviour {
     [Inject] GameProgressData progressData;
     [Inject] TtsAudio textToSpeech;
     [Inject] TtsState ttsState;
+    [Inject] UiAudio uiAudio;
     string Instructions => TransformLabel(group.TargetText, itemContainer.GetTargets());
 
     void Start() {
@@ -36,6 +37,7 @@ public class GameUIManager : MonoBehaviour {
         root.Q<Button>("OpenInstructionsButton").clicked += instructionPopup.Open;
 
         uiDocument.rootVisualElement.Q<Button>("PauseButton").clicked += OpenPauseMenu;
+        uiAudio.Initialize(uiDocument.rootVisualElement);
     }
 
     void OnDestroy() => ttsState.OnAvailableChanged -= OnAvailableChanged;

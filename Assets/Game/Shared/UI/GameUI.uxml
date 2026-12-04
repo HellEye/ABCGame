@@ -7,10 +7,10 @@
     <ui:VisualElement class="game-top-row">
         <ui:Button name="PauseButton"
                    icon-image="project://database/Assets/MainMenu/Sprites/UI/Pause.png?fileID=2800000&amp;guid=72d6b355c58c06a97acec3944a98ad7b&amp;type=3#Pause"
-                   class="button  no-border pause-button"/>
+                   class="button  no-border pause-button click-sound"/>
         <ui:Button name="OpenInstructionsButton" text="Zadanie"
                    icon-image="project://database/Assets/MainMenu/Sprites/UI/Task.png?fileID=2800000&amp;guid=6cf47722b732e47449f6fd9a8120fe85&amp;type=3#Task"
-                   class="button   light no-border task-button"/>
+                   class="button   light no-border task-button click-sound"/>
         <CustomProgress name="ProgressBar" discrete="true" data-source-type="GameProgressData, Assembly-CSharp"
                         class="progress-bar">
             <Bindings>
@@ -38,7 +38,7 @@
             <ui:Image name="instruction-image" class="instruction-image"/>
         </ui:VisualElement>
         <ui:VisualElement class="instruction-continue-button-wrap">
-            <ui:Button name="InstructionContinueButton" text="Gram!" class="button easy"/>
+            <ui:Button name="InstructionContinueButton" text="Gram!" class="button easy click-sound"/>
         </ui:VisualElement>
     </Popup>
     <Popup name="EndGamePopup" close-on-backdrop="false" class="end-menu">
@@ -74,9 +74,9 @@
             <ui:Label text="Gratulacje!" class="only-end title"/>
             <ui:Label text="Menu" class="only-pause title"/>
             <ui:VisualElement>
-                <ui:Button name="ContinueButton" text="Kontynuuj" class="button only-pause easy"/>
-                <ui:Button name="RestartButton" text="Restart" class="button warning"/>
-                <ui:Button name="ExitButton" text="Wróć do Menu" class="button danger"/>
+                <ui:Button name="ContinueButton" text="Kontynuuj" class="button only-pause easy click-sound"/>
+                <ui:Button name="RestartButton" text="Restart" class="button warning click-sound"/>
+                <ui:Button name="ExitButton" text="Wróć do Menu" class="button danger click-sound"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </Popup>
