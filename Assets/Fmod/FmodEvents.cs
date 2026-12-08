@@ -12,6 +12,7 @@ public class FmodEvents : MonoBehaviour {
 public class FmodEventsUI {
     public EventReference buttonClick;
     public EventReference volumeFeedback;
+    public EventReference close;
 }
 
 [Serializable]

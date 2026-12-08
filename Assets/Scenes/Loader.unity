@@ -244,6 +244,13 @@ MonoBehaviour:
         Data3: -2143070040
         Data4: 1309503064
       Path: event:/sfx_ui_feedback
+    close:
+      Guid:
+        Data1: -1109825413
+        Data2: 1088483421
+        Data3: -1626113870
+        Data4: 2067786599
+      Path: event:/sfx_ui_close
   game:
     dropCorrect:
       Guid:

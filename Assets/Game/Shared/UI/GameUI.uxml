@@ -38,7 +38,7 @@
             <ui:Image name="instruction-image" class="instruction-image"/>
         </ui:VisualElement>
         <ui:VisualElement class="instruction-continue-button-wrap">
-            <ui:Button name="InstructionContinueButton" text="Gram!" class="button easy click-sound"/>
+            <ui:Button name="InstructionContinueButton" text="Gram!" class="button easy"/>
         </ui:VisualElement>
     </Popup>
     <Popup name="EndGamePopup" close-on-backdrop="false" class="end-menu">
