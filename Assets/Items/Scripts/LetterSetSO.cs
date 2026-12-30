@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -11,6 +12,7 @@ public class LetterSetSO : ScriptableObject, ISpawnableGroup {
     string targetText;
 
     public Difficulty difficulty;
+    public Type type => typeof(LetterSetSO);
     public Difficulty Difficulty => difficulty;
 
     [InfoBanner("This group doesn't have enough items that are not placeholders")]
@@ -25,6 +27,8 @@ public class LetterSetSO : ScriptableObject, ISpawnableGroup {
         IDifficulty gameDifficulty,
         MainMenuSettingsData data,
         ExcludeItemsSO excludeItems = null) {
+        if (gameDifficulty.Variant == Variant.Puzzles)
+            return (Enumerable.Empty<IElement>(), Enumerable.Empty<IElement>());
         var uniqueLetters = (letters ?? string.Empty).Distinct().Select(letter => new Letter(letter.ToString()))
             .ToList();
         var pickedItems = uniqueLetters.PickRandom(gameDifficulty.ItemTypes);

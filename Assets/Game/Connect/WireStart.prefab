@@ -476,9 +476,9 @@ GameObject:
   - component: {fileID: 3411798205269388653}
   - component: {fileID: 3270700403688397600}
   - component: {fileID: 7738327866352872908}
-  - component: {fileID: 5090586951303756482}
   - component: {fileID: 3559635282099952824}
   - component: {fileID: 6982163398662914001}
+  - component: {fileID: 1449348285347651698}
   m_Layer: 6
   m_Name: WireDrag
   m_TagString: Untagged
@@ -548,44 +548,6 @@ MonoBehaviour:
   pos: {x: 0, y: 0}
   screenSizeManager: {fileID: 0}
   zIndex: 0
---- !u!114 &5090586951303756482
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7667605018830977291}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 175dc4b59d95456b95e928934eb33661, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WireDragAnimations
-  snapTime: 0.1
-  incorrectTransitionDuration: 0.15
-  incorrectAnimation:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 1
-      outSlope: 1
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!114 &3559635282099952824
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -645,6 +607,70 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.6, y: 1}
   m_EdgeRadius: 0
+--- !u!114 &1449348285347651698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7667605018830977291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76243be3044a7643e91281ce87dc5581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DraggableAnimationController
+  draggable: {fileID: 3270700403688397600}
+  dropAnimations:
+  - playOn: 5
+    animation: {fileID: 11400000, guid: f7f004831f3b12b24b7c522a29787e7a, type: 2}
+  - playOn: 2
+    animation: {fileID: 11400000, guid: 29e4b45f139e891619f15e3c286235f6, type: 2}
+  manualAnimations: []
+  conditionalDropEvents:
+  - outcomes: 2
+    onMatch:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6982163398662914001}
+          m_TargetAssemblyTypeName: UnityEngine.BoxCollider2D, UnityEngine
+          m_MethodName: set_enabled
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+  - outcomes: 5
+    onMatch:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 5109217267583578749}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 4665144668943217925}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &7799946431164404700
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,7 +727,6 @@ MonoBehaviour:
   segmentCount: 20
   lastPoint: {fileID: 1876701030796714331}
   draggable: {fileID: 3270700403688397600}
-  animations: {fileID: 5090586951303756482}
   wireEndVisuals: {fileID: 8631081949562922432}
 --- !u!114 &8284709961424788427
 MonoBehaviour:

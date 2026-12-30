@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 public enum Difficulty {
@@ -7,6 +8,7 @@ public enum Difficulty {
 }
 
 public interface ISpawnableGroup {
+    Type type { get; }
     Difficulty Difficulty { get; }
     string Title { get; }
     string TargetText { get; }

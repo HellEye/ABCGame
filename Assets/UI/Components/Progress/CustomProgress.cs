@@ -17,7 +17,17 @@ public partial class CustomProgress : VisualElement {
 
     public CustomProgress() => AddToClassList("progress-wrapper");
 
-    [UxmlAttribute("discrete")] public bool Discrete { get; set; } = true;
+    bool discrete = true;
+
+    [UxmlAttribute("discrete")]
+    public bool Discrete {
+        get => discrete;
+        set {
+            if (discrete == value) return;
+            discrete = value;
+            Initialize();
+        }
+    }
 
     [UxmlAttribute("discrete-steps")]
     [CreateProperty]
@@ -86,8 +96,8 @@ public partial class CustomProgress : VisualElement {
             Add(icon);
         }
 
-        if (!Discrete) throw new NotSupportedException("Non discrete not supported yet");
-        InitializeDiscrete();
+        if (Discrete) InitializeDiscrete();
+        else InitializeContinuous();
     }
 
 
@@ -136,6 +146,4 @@ public partial class CustomProgress : VisualElement {
             tick.EnableInClassList("tick-false", !isActive);
         }
     }
-
-    void UpdateContinuous() { }
 }

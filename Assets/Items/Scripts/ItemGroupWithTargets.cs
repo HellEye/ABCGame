@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -19,12 +20,14 @@ public class ItemGroupWithTargets : ScriptableObject, ISpawnableGroup {
         targets.All(i => i.IsPlaceholder)
         || nonTargets.Count(i => !i.IsPlaceholder) < 3;
 
+    public Type type => typeof(ItemGroupWithTargets);
     public Difficulty Difficulty => difficulty;
     public string Title => groupName;
     public string TargetText => targetText;
 
     public (IEnumerable<IElement> targets, IEnumerable<IElement> allItems) PickItems(IDifficulty difficulty,
         MainMenuSettingsData settings, ExcludeItemsSO excludeItems) {
+        if (difficulty.Variant == Variant.Puzzles) return (Enumerable.Empty<IElement>(), Enumerable.Empty<IElement>());
         var joined = new List<ItemSO>(nonTargets);
         joined.AddRange(targets);
         var excludedItems = excludeItems.ExcludeFrom(joined, settings).OfType<ItemSO>()
