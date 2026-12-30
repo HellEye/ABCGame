@@ -48,7 +48,7 @@ public class Draggable : MonoBehaviour {
             draggable = this
         };
 
-    public void Drop() => OnDropped?.Invoke(CreateDropInfo(DropType.Empty));
+    public void DropEmpty() => OnDropped?.Invoke(CreateDropInfo(DropType.Empty));
 
     public void DropCorrect(Vector3? targetPos = null) =>
         OnDropped?.Invoke(CreateDropInfo(DropType.Correct, targetPos));
