@@ -13,6 +13,7 @@ public class DifficultyPopupController : MonoBehaviour {
     [Inject] GameLoader gameLoader;
     [Inject] ItemRegistry itemRegistry;
     [Inject] MainMenuUI mainMenu;
+    [Inject] UiAudio uiAudio;
 
     void Awake() {
         difficultyPopup = document.rootVisualElement.Q<Popup>("DifficultyPopup");
@@ -47,10 +48,14 @@ public class DifficultyPopupController : MonoBehaviour {
             };
             button.AddToClassList("button");
             button.AddToClassList("difficulty-btn");
+
             button.AddToClassList(difficulty.difficultyData.Value.Difficulty.ToString().ToLower());
             buttonList.Add(button);
             if (difficulty.IsValid(itemRegistry))
-                button.clicked += () => OnDifficultyButtonClicked(mapping, difficulty);
+                button.clicked += () => {
+                    OnDifficultyButtonClicked(mapping, difficulty);
+                    uiAudio.PlayClickSound();
+                };
             else
                 button.AddToClassList("disabled");
         }

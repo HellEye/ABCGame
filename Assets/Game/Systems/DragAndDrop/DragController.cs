@@ -16,12 +16,14 @@ public class DragController : MonoBehaviour {
     public float dropZoneDetectRadius = 0.1f;
 
     [Tooltip(
-        "Whether to check for drop targets when moving, requires some extra performance, so disable if not necessary")]
+        "Whether to check for drop targets when moving, requires some extra performance, so disable if not necessary"
+        )]
     [SerializeField]
     bool sendHoveredEvents = true;
 
     [Tooltip(
-        "Whether to preserve the offset between the touch position and the draggable element's position. Without it, the item's center 'snaps' to the cursor")]
+        "Whether to preserve the offset between the touch position and the draggable element's position. Without it, the item's center 'snaps' to the cursor"
+        )]
     [SerializeField]
     bool preserveOffset = true;
 
@@ -124,7 +126,7 @@ public class DragController : MonoBehaviour {
         Debug.Log($"Found drop zone: {name}", dropZoneCollider);
         // found, trigger the drop zone
         if (dropZoneCollider == null || !dropZoneCollider.TryGetComponent<DropZone>(out var dropZone)) {
-            droppedElement.Drop();
+            droppedElement.DropEmpty();
 
 
             return;

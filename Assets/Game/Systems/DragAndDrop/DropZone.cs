@@ -22,6 +22,8 @@ public class DropZone : MonoBehaviour, ISelectEvents {
     Vector3 TargetPosition => targetPosition == null ? transform.position : targetPosition.position;
     public event Action OnSelected;
     public event Action OnDeselected;
+    public event Action OnDropCorrect;
+    public event Action OnDropIncorrect;
 
     public void Initialize(IEnumerable<IElement> targets, Vector2 pos) {
         this.targets = targets.ToList();
@@ -48,7 +50,11 @@ public class DropZone : MonoBehaviour, ISelectEvents {
         if (correctEffect != null)
             correctEffect.Play();
         draggable.DropCorrect(TargetPosition);
+        OnDropCorrect?.Invoke();
     }
 
-    protected void Incorrect(Draggable draggable) => draggable.DropIncorrect(TargetPosition);
+    protected void Incorrect(Draggable draggable) {
+        draggable.DropIncorrect();
+        OnDropIncorrect?.Invoke();
+    }
 }

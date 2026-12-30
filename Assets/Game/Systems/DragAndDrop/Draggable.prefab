@@ -180,6 +180,8 @@ MonoBehaviour:
     animation: {fileID: 11400000, guid: 29e4b45f139e891619f15e3c286235f6, type: 2}
   - playOn: 2
     animation: {fileID: 11400000, guid: c9c1b938293c910c690544de9e9aa754, type: 2}
+  - playOn: 4
+    animation: {fileID: 11400000, guid: f7f004831f3b12b24b7c522a29787e7a, type: 2}
   manualAnimations: []
   conditionalDropEvents:
   - outcomes: 2

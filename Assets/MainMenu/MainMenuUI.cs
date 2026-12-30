@@ -24,6 +24,8 @@ public class MainMenuUI : MonoBehaviour {
     Button settingsButton;
     Popup settingsPopup;
 
+    [Inject] UiAudio uiAudio;
+
     void Awake() {
         document = GetComponent<UIDocument>();
         settingsPopup = document.rootVisualElement.Q<Popup>("settings-popup");
@@ -52,7 +54,8 @@ public class MainMenuUI : MonoBehaviour {
     void CreateSelectionView() =>
         selectionView = new(
             document.rootVisualElement,
-            minigameCardTemplate);
+            minigameCardTemplate
+            );
 
     void LoadDemoCards() => selectionView.SetCards(minigameRegistry.Mappings);
 
@@ -83,6 +86,6 @@ public class MainMenuUI : MonoBehaviour {
         mainMenuSceneButtons.style.display = DisplayStyle.Flex;
         settingsButton.style.display = DisplayStyle.Flex;
         actions.Player.Continue.Disable();
-        SetupButtons();
+        uiAudio.Initialize(document.rootVisualElement);
     }
 }

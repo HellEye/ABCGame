@@ -27,7 +27,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 2040
+  Length: 450
 --- !u!114 &-3453757277757020485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -71,7 +71,7 @@ MonoBehaviour:
   Path: Assets/Fmod/Desktop/SFX.bank
   Name: SFX
   StudioPath: bank:/SFX
-  lastModified: 639312564476222753
+  lastModified: 639342302663144903
   FileSizes: []
   Exists: 1
 --- !u!114 &-2240912051797801485
@@ -89,10 +89,10 @@ MonoBehaviour:
   Path: Assets/Fmod/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639312564476127168
+  lastModified: 639342302663053169
   FileSizes:
   - Name: 
-    Value: 1084
+    Value: 1286
   Exists: 1
 --- !u!114 &-1734509759917931773
 MonoBehaviour:
@@ -122,6 +122,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 65032
+--- !u!114 &-1277552796344322788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx_ui
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx_ui
+  Guid:
+    Data1: 630561826
+    Data2: 1253845702
+    Data3: 90822043
+    Data4: -495979585
+  Banks:
+  - {fileID: 7261640474880462277}
+  - {fileID: -2844708954982533621}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 290
 --- !u!114 &-337346715012290793
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149,7 +177,35 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 2040
+  Length: 2000
+--- !u!114 &-256352636633325846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx_ui_close
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx_ui_close
+  Guid:
+    Data1: -1109825413
+    Data2: 1088483421
+    Data3: -1626113870
+    Data4: 2067786599
+  Banks:
+  - {fileID: 7261640474880462277}
+  - {fileID: -2844708954982533621}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 500
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -174,13 +230,16 @@ MonoBehaviour:
   - {fileID: -5458323196007360581}
   - {fileID: 7291377790603257522}
   - {fileID: -3453757277757020485}
+  - {fileID: -1277552796344322788}
+  - {fileID: 3111554147952151277}
+  - {fileID: -256352636633325846}
   EditorParameters: []
   MasterBanks:
   - {fileID: 7261640474880462277}
   StringsBanks:
   - {fileID: -2240912051797801485}
   cacheVersion: 131861
-  cacheTime: 639312564476222753
+  cacheTime: 639342302663144903
   SerializableEventsDict:
   - key: event:/bgm_2
     index: 0
@@ -222,6 +281,34 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 17738
+--- !u!114 &3111554147952151277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/sfx_ui_feedback
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/sfx_ui_feedback
+  Guid:
+    Data1: 990330969
+    Data2: 1210156221
+    Data3: -2143070040
+    Data4: 1309503064
+  Banks:
+  - {fileID: 7261640474880462277}
+  - {fileID: -2844708954982533621}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 290
 --- !u!114 &5205378046752409751
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,7 +324,7 @@ MonoBehaviour:
   Path: Assets/Fmod/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639312564476217374
+  lastModified: 639342302663135513
   FileSizes: []
   Exists: 1
 --- !u!114 &7261640474880462277
@@ -255,7 +342,7 @@ MonoBehaviour:
   Path: Assets/Fmod/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639312564476124090
+  lastModified: 639342302663049841
   FileSizes: []
   Exists: 1
 --- !u!114 &7291377790603257522

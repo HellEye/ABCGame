@@ -129,7 +129,6 @@ GameObject:
   m_Component:
   - component: {fileID: 98962040}
   - component: {fileID: 98962039}
-  - component: {fileID: 98962038}
   - component: {fileID: 98962041}
   m_Layer: 0
   m_Name: Main Camera
@@ -138,14 +137,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!81 &98962038
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 98962037}
-  m_Enabled: 1
 --- !u!20 &98962039
 Camera:
   m_ObjectHideFlags: 0
@@ -278,6 +269,7 @@ GameObject:
   - component: {fileID: 683851788}
   - component: {fileID: 683851786}
   - component: {fileID: 683851789}
+  - component: {fileID: 683851790}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -326,6 +318,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DropZoneGameManager
   dropZonePrefab: {fileID: 6363331035705915278, guid: ed289f47892866fe99ddcd883038865d, type: 3}
+--- !u!114 &683851790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 683851785}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca51a678cc454f8eab049ae55c6f7dd4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VictoryAudio
 --- !u!1 &717277209
 GameObject:
   m_ObjectHideFlags: 0
@@ -478,9 +482,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DragAndDropSceneInstaller
   screenSizeManager: {fileID: 683851786}
-  itemSpawnerManager: {fileID: 717277212}
-  gameManager: {fileID: 683851789}
   backgroundController: {fileID: 452107076}
+  gameManager: {fileID: 683851789}
+  itemSpawnerManager: {fileID: 717277212}
 --- !u!114 &1799227865
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -587,63 +591,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &1418779885009171206
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 2650145158229396391, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2650145158229396391, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2650145158229396391, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2650145158229396391, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2650145158229396391, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2650145158229396391, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2650145158229396391, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2650145158229396391, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2650145158229396391, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2650145158229396391, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4452087323794237575, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
-      propertyPath: m_Name
-      value: DragController
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 490ac9faee79180ed84c47ab5bd0bf17, type: 3}
 --- !u!1001 &2255327029309843915
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -841,7 +788,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 98962040}
   - {fileID: 2569653075113310282}
-  - {fileID: 1418779885009171206}
   - {fileID: 683851788}
   - {fileID: 1847662961}
   - {fileID: 1799227866}

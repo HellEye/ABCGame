@@ -70,15 +70,15 @@ public class MainMenuSettingsData : IDataSourceViewHashProvider, INotifyBindable
     }
 
     public void Reset() {
-        SoundVolume = 10;
-        MusicVolume = 10;
+        SoundVolume = 50;
+        MusicVolume = 50;
         VoEnabled = false;
-        VoVolume = 10;
+        VoVolume = 50;
         ParticleIntensity = SettingsIntensity.Full;
         MotionIntensity = SettingsIntensity.Full;
         HapticIntensity = SettingsIntensity.Full;
         ColorblindLevel = ColorblindLevel.None;
-        SpriteScale = 10;
+        SpriteScale = 50;
     }
 
     #region Properties
@@ -102,6 +102,8 @@ public class MainMenuSettingsData : IDataSourceViewHashProvider, INotifyBindable
         }
     }
 
+    public float SoundVolumeNormalizedSq => SoundVolume * SoundVolume / 10000f;
+
     [CreateProperty]
     public int MusicVolume {
         get => _musicVolume;
@@ -110,6 +112,8 @@ public class MainMenuSettingsData : IDataSourceViewHashProvider, INotifyBindable
             NotifyPropertyChanged();
         }
     }
+
+    public float MusicVolumeNormalizedSq => MusicVolume * MusicVolume / 10000f;
 
     [CreateProperty]
     public bool VoEnabled {
@@ -173,6 +177,8 @@ public class MainMenuSettingsData : IDataSourceViewHashProvider, INotifyBindable
             NotifyPropertyChanged();
         }
     }
+
+    public float VoVolumeNormalizedSq => VoVolume * VoVolume / 10000f;
 
     #endregion
 }
